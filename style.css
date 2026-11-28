@@ -14,34 +14,92 @@ main>aside:first-of-type{grid-column:1;grid-row:1;align-self:center}
 #playArea:fullscreen .stats div,#playArea.presentation-fallback .stats div{min-height:74px;}
 #playArea:fullscreen .whole-row input,#playArea.presentation-fallback .whole-row input,#playArea:fullscreen .whole-row button,#playArea.presentation-fallback .whole-row button{min-height:46px;}
 
-/* V6.6 — presentation grid, independent of the normal page */
+
+/* V6.7 — presentation grid, with clearer top bar and stronger central readability */
 @media (min-width:781px){
 #playArea:is(:fullscreen,.presentation-fallback){
- display:grid; grid-template-columns:minmax(145px,17vw) minmax(0,1fr);
- grid-template-rows:auto minmax(0,1fr) auto; gap:12px 20px;
- width:100%;height:100%;padding:12px 22px 14px;overflow:auto;
+ display:grid;
+ grid-template-columns:minmax(145px,17vw) minmax(0,1fr);
+ grid-template-rows:minmax(56px,auto) minmax(0,1fr) auto;
+ gap:18px 22px;
+ width:100%;height:100%;padding:14px 22px 16px;overflow:auto;
 }
-#playArea:is(:fullscreen,.presentation-fallback)>.actions{position:static;grid-column:1/-1;grid-row:1;margin:0;justify-content:flex-end;align-items:center;gap:8px}
-#playArea:is(:fullscreen,.presentation-fallback)>.actions button{font-size:clamp(11px,1vw,16px);padding:8px 12px}
-#playArea:is(:fullscreen,.presentation-fallback)>main{display:grid;grid-column:1/-1;grid-row:2;grid-template-columns:minmax(145px,17vw) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:14px 20px;padding:0;min-height:0;align-items:stretch;justify-content:stretch}
-#playArea:is(:fullscreen,.presentation-fallback) #board{grid-column:2;grid-row:1/3;align-self:stretch;width:100%;height:100%;min-height:0;aspect-ratio:auto;container-type:size;overflow:hidden}
-#playArea:is(:fullscreen,.presentation-fallback) main>aside:first-of-type{align-self:center;gap:12px}
+#playArea:is(:fullscreen,.presentation-fallback)>.actions{
+ position:static;grid-column:1/-1;grid-row:1;margin:0;
+ justify-content:flex-end;align-items:center;gap:8px;
+ min-height:52px;padding-right:8px;
+}
+#playArea:is(:fullscreen,.presentation-fallback)>.actions button{
+ font-size:clamp(11px,.98vw,15px);padding:8px 12px;
+}
+#playArea:is(:fullscreen,.presentation-fallback)>main{
+ display:grid;grid-column:1/-1;grid-row:2;
+ grid-template-columns:minmax(145px,17vw) minmax(0,1fr);
+ grid-template-rows:1fr 1fr;
+ gap:16px 22px;padding:4px 0 0;min-height:0;
+ align-items:stretch;justify-content:stretch;
+}
+#playArea:is(:fullscreen,.presentation-fallback) #board{
+ grid-column:2;grid-row:1/3;align-self:stretch;
+ width:100%;height:100%;min-height:0;aspect-ratio:auto;
+ container-type:size;overflow:hidden;
+}
+#playArea:is(:fullscreen,.presentation-fallback) main>aside:first-of-type{
+ align-self:center;gap:12px;
+}
 #playArea:is(:fullscreen,.presentation-fallback) .stats{align-self:center;margin:0;gap:10px}
-#playArea:is(:fullscreen,.presentation-fallback) .stats div{font-size:clamp(12px,1.15vw,19px);min-height:clamp(48px,7vh,80px)}
-#playArea:is(:fullscreen,.presentation-fallback) .stats b{font-size:clamp(27px,2.7vw,46px)}
-#playArea:is(:fullscreen,.presentation-fallback) .letter{width:clamp(30px,6.4cqh,60px);height:clamp(30px,6.4cqh,60px);font-size:clamp(17px,3.6cqh,33px);z-index:2}
-#playArea:is(:fullscreen,.presentation-fallback) article{inset:12.5% 11%;padding:clamp(10px,2cqh,24px) clamp(14px,3cqw,44px);display:flex;justify-content:space-evenly;gap:clamp(5px,1.25cqh,15px);overflow:auto}
-#playArea:is(:fullscreen,.presentation-fallback) #hint{font-size:clamp(16px,3.5cqh,32px);letter-spacing:.07em}
-#playArea:is(:fullscreen,.presentation-fallback) #question{font-size:clamp(21px,min(5.4cqh,3.6cqw),52px);line-height:1.25;max-width:95%;margin:0;text-wrap:balance}
-#playArea:is(:fullscreen,.presentation-fallback) #word{gap:clamp(4px,.65cqw,10px);margin:0;max-width:100%}
-#playArea:is(:fullscreen,.presentation-fallback) .slot{width:clamp(25px,min(7cqh,4.9cqw),62px);height:clamp(32px,8cqh,72px);font-size:clamp(19px,4.8cqh,42px);flex-shrink:0}
-#playArea:is(:fullscreen,.presentation-fallback) :is(#length,#attempts,#misses,#feedback){font-size:clamp(12px,2.5cqh,23px);margin:0;line-height:1.3}
-#playArea:is(:fullscreen,.presentation-fallback) #feedback{min-height:1.3em}
-#playArea:is(:fullscreen,.presentation-fallback)>.controls{grid-column:2;grid-row:3;width:100%;max-width:none;margin:0;padding:0;text-align:center}
-#playArea:is(:fullscreen,.presentation-fallback) #fullMisses{margin:0 0 5px;font-size:clamp(12px,1.1vw,18px)}
-#playArea:is(:fullscreen,.presentation-fallback) .controls form{gap:5px}
-#playArea:is(:fullscreen,.presentation-fallback) .controls form label{font-size:clamp(12px,1vw,17px)}
-#playArea:is(:fullscreen,.presentation-fallback) .whole-row{grid-template-columns:minmax(0,1fr) minmax(140px,24%);gap:10px}
-#playArea:is(:fullscreen,.presentation-fallback) .whole-row :is(input,button){min-height:clamp(42px,5.6vh,62px);font-size:clamp(15px,1.3vw,23px)}
+#playArea:is(:fullscreen,.presentation-fallback) .stats div{
+ font-size:clamp(12px,1.1vw,18px);min-height:clamp(48px,7vh,82px)
 }
-@media(max-width:780px){main>aside:first-of-type,.stats,#board{grid-column:1;grid-row:auto}#playArea:is(:fullscreen,.presentation-fallback) article{inset:13% 12%}}
+#playArea:is(:fullscreen,.presentation-fallback) .stats b{font-size:clamp(28px,2.7vw,46px)}
+#playArea:is(:fullscreen,.presentation-fallback) .letter{
+ width:clamp(30px,6.1cqh,58px);height:clamp(30px,6.1cqh,58px);
+ font-size:clamp(17px,3.4cqh,31px);z-index:2
+}
+#playArea:is(:fullscreen,.presentation-fallback) article{
+ inset:12.8% 8.5%;
+ padding:clamp(18px,2.6cqh,34px) clamp(20px,4.2cqw,56px);
+ display:flex;justify-content:center;align-items:center;
+ gap:clamp(12px,1.8cqh,22px);overflow:auto;
+}
+#playArea:is(:fullscreen,.presentation-fallback) #hint{
+ font-size:clamp(20px,3.6cqh,34px);letter-spacing:.05em
+}
+#playArea:is(:fullscreen,.presentation-fallback) #question{
+ font-size:clamp(30px,min(6.2cqh,4.25cqw),60px);
+ line-height:1.16;max-width:78%;margin:0 auto;
+ text-wrap:balance;min-height:2.32em;
+ display:block;
+}
+#playArea:is(:fullscreen,.presentation-fallback) #word{
+ gap:clamp(6px,.85cqw,12px);margin:0;max-width:100%;
+}
+#playArea:is(:fullscreen,.presentation-fallback) .slot{
+ width:clamp(32px,min(7.4cqh,5.2cqw),70px);
+ height:clamp(40px,8.8cqh,82px);
+ font-size:clamp(22px,5.2cqh,46px);flex-shrink:0
+}
+#playArea:is(:fullscreen,.presentation-fallback) :is(#length,#attempts,#misses,#feedback){
+ font-size:clamp(16px,2.35cqh,24px);margin:0;line-height:1.28;
+}
+#playArea:is(:fullscreen,.presentation-fallback) #feedback{min-height:1.35em}
+#playArea:is(:fullscreen,.presentation-fallback)>.controls{
+ grid-column:2;grid-row:3;width:100%;max-width:none;
+ margin:-4px 0 0;padding:0;text-align:center;
+}
+#playArea:is(:fullscreen,.presentation-fallback) #fullMisses{
+ margin:0 0 6px;font-size:clamp(14px,1.08vw,18px)
+}
+#playArea:is(:fullscreen,.presentation-fallback) .controls form{gap:6px}
+#playArea:is(:fullscreen,.presentation-fallback) .controls form label{font-size:clamp(13px,1vw,17px)}
+#playArea:is(:fullscreen,.presentation-fallback) .whole-row{
+ grid-template-columns:minmax(0,1fr) minmax(160px,25%);gap:10px
+}
+#playArea:is(:fullscreen,.presentation-fallback) .whole-row :is(input,button){
+ min-height:clamp(46px,5.8vh,64px);font-size:clamp(16px,1.3vw,23px)
+}
+}
+@media(max-width:780px){
+main>aside:first-of-type,.stats,#board{grid-column:1;grid-row:auto}
+#playArea:is(:fullscreen,.presentation-fallback) article{inset:13% 12%}
+}
