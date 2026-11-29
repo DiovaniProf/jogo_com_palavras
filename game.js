@@ -42,3 +42,6 @@ $('deleteBank').onchange=()=>{const id=$('deleteBank').value;$('deleteBank').val
 const defaultBank=originalBank.slice(),defaultMeta={titulo:'CIRCUITO DO OLHAR',componente:'FILOSOFIA · 2ª SÉRIE · AULA 46',subtitulo:'Arte indígena e epistemologias do olhar',conteudo:'Base: Aula 46 — Arte indígena e epistemologias do olhar.'};refreshLibrary();
 
 $('libraryToggle').onclick=()=>{const body=$('libraryBody'),btn=$('libraryToggle');body.hidden=!body.hidden;btn.textContent=body.hidden?'VER':'OCULTAR';btn.setAttribute('aria-expanded',String(!body.hidden));};
+
+// Theme preference independent of the current question and library.
+(()=>{const select=document.getElementById('themeSelect'), key='circuito-tema-v1', valid=['green','yellow','white','blue'];let theme='green';try{const saved=localStorage.getItem(key);if(valid.includes(saved))theme=saved}catch{}function apply(value){if(!valid.includes(value))value='green';document.documentElement.dataset.theme=value;select.value=value;try{localStorage.setItem(key,value)}catch{}}select.addEventListener('change',()=>apply(select.value));apply(theme)})();
