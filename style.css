@@ -130,7 +130,7 @@ main>aside:first-of-type,.stats,#board{grid-column:1;grid-row:auto}
   border: 2px solid var(--command-color) !important;
   color: var(--tone-f0fff5) !important;
   background: linear-gradient(var(--tone-071310), var(--tone-071310)) padding-box,
-    conic-gradient(from var(--orbit-angle), var(--command-color) 0%, var(--command-mix) 30%, var(--command-color) 70%, #fff 85%, var(--command-color) 100%) border-box !important;
+    conic-gradient(from var(--orbit-angle), var(--command-color) 0%, var(--command-color) 60%, var(--command-mix) 70%, #fff 85%, var(--command-color) 100%) border-box !important;
   border-color: transparent !important;
   animation: command-orbit 8s linear infinite;
   box-shadow: 0 0 5px color-mix(in srgb, var(--command-color) 25%, transparent);
