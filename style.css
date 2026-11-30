@@ -118,3 +118,25 @@ main>aside:first-of-type,.stats,#board{grid-column:1;grid-row:auto}
 #correct{color:#39ff86}.letter.good{background:#17643b;border-color:#39ff86}.letter.tried-hit:after{background:#59ff9a}.letter.bad{background:#7f2840;border-color:#ff718b}.letter.active{background:#9225aa;border-color:#e5a0ff}.letter.tried-miss:after{background:#ff718b}
 .theme-control{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:12px;white-space:nowrap}.theme-control select{font-size:12px;color:var(--green);font-weight:600;padding:8px 9px;max-width:160px}.theme-control select option{color:var(--green);background:var(--bg)}
 #helpBtn,#closeHelp{background:#ffda38;color:#101010}.theme-control:focus-within{outline:1px solid var(--green);outline-offset:3px;border-radius:4px}
+
+
+
+/* V7.7: fixed semantic borders; only the gradient angle rotates. */
+@property --orbit-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+#playArea .actions #start { --command-color: #39ff86; --command-mix: #74ffaa; }
+#playArea .actions #finish { --command-color: #ff475c; --command-mix: #ff7e8d; }
+#playArea .actions #full { --command-color: #ffd629; --command-mix: #ffe269; }
+#playArea .actions button.flow-btn {
+  border: 2px solid var(--command-color) !important;
+  color: var(--tone-f0fff5) !important;
+  background: linear-gradient(var(--tone-071310), var(--tone-071310)) padding-box,
+    conic-gradient(from var(--orbit-angle), var(--command-color) 0%, var(--command-mix) 30%, var(--command-color) 70%, #fff 85%, var(--command-color) 100%) border-box !important;
+  border-color: transparent !important;
+  animation: command-orbit 8s linear infinite;
+  box-shadow: 0 0 5px color-mix(in srgb, var(--command-color) 25%, transparent);
+  opacity: 1;
+}
+#playArea .actions button.flow-btn:disabled { color: #aaa !important; cursor: default; }
+#playArea .actions button.flow-btn:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@keyframes command-orbit { to { --orbit-angle: 360deg; } }
+@media(prefers-reduced-motion: reduce) { #playArea .actions button.flow-btn { animation: none; } }
